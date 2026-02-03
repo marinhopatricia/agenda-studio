@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ app_name }}</title>
+
+  <meta name="theme-color" content="#ff77b7" />
+  <link rel="manifest" href="/static/manifest.json" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- FullCalendar (CDN) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css">
+
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-blur"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">✦</div>
+      <div>
+        <h1 class="title">Agenda do Studio</h1>
+        <p class="subtitle">Agende seu horário em segundos ✨</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card card--hero">
+      <div class="hero">
+        <div class="hero-text">
+          <h2>Escolha o serviço, a data e o horário</h2>
+          <p>
+            Dias <span class="pill pill--green">verdes</span> têm horários disponíveis.
+            Dias <span class="pill pill--red">vermelhos</span> estão lotados.
+          </p>
+        </div>
+        <div class="hero-badge">
+          <div class="badge">
+            <div class="badge-title">Atendimento</div>
+            <div class="badge-sub">com carinho 💕</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <h3 class="card-title">1) Serviço</h3>
+        <div id="services" class="services"></div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">2) Calendário</h3>
+        <div id="calendar" class="calendar"></div>
+        <div class="legend">
+          <span class="dot dot--green"></span> Disponível
+          <span class="dot dot--red"></span> Lotado
+          <span class="dot dot--gray"></span> Fechado
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">3) Horários</h3>
+        <p class="hint">Toque em uma data para ver os horários.</p>
+        <div id="slots" class="slots"></div>
+
+        <div class="divider"></div>
+
+        <h3 class="card-title">4) Seus dados</h3>
+        <form id="bookingForm" class="form">
+          <label class="field">
+            <span>Nome</span>
+            <input id="name" required minlength="2" placeholder="Ex.: Patrícia" />
+          </label>
+
+          <label class="field">
+            <span>WhatsApp</span>
+            <input id="phone" required placeholder="Ex.: (95) 99999-9999" />
+          </label>
+
+          <label class="field">
+            <span>Observações (opcional)</span>
+            <textarea id="notes" rows="2" maxlength="200" placeholder="Ex.: prefiro a tarde"></textarea>
+          </label>
+
+          <button id="confirmBtn" type="submit" class="btn" disabled>
+            Confirmar agendamento
+          </button>
+
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Feito com 💖 • PWA instalável • Responsivo</span>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+  <script src="/static/app.js"></script>
+
+  <script>
+    // Service worker (PWA)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
